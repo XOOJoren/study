@@ -1,0 +1,34 @@
+# Local PostgreSQL for development and tests.
+#
+#   cp db/.env.example db/.env        # then change the passwords
+#   docker compose -f db/compose.yaml up -d
+#
+# Compose reads db/.env (git-ignored), so no password is committed.
+name: member-portal
+
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in db/.env}
+      # Read by init/01-roles-and-databases.sh on the very first start.
+      MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?set MIGRATOR_DB_PASSWORD in db/.env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in db/.env}
+    ports:
+      # Bound to 127.0.0.1 so the database is not reachable from the network.
+      # Host port 5433, not 5432: a natively installed PostgreSQL usually owns 5432,
+      # and a clash sends your connection to the wrong server.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP check: during first-start initialisation the server listens on a
+      # socket only, so this passes once the init scripts have finished.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d member_portal"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

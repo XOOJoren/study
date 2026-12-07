@@ -1,0 +1,15 @@
+# Local secrets (the committed templates are the .env.example files)
+.env
+
+# Local toolchain pin for goenv users (this machine's default Go is older)
+.go-version
+
+# Go build output
+backend/bin/
+
+# Playwright output (npm run e2e in web/)
+web/test-results/
+web/playwright-report/
+
+# OS files
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  // Tailwind's @theme and @apply are valid, but the editor's built-in CSS linter
+  // does not know them and shows a yellow "Unknown at rule" line. The build is
+  // unaffected. Installing the recommended Tailwind CSS IntelliSense extension
+  // (.vscode/extensions.json) is the fuller fix, and then this can be removed.
+  "css.lint.unknownAtRules": "ignore"
+}

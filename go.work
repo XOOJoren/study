@@ -1,0 +1,6 @@
+// Lets the editor (gopls) and `go` commands run from the repo root see the Go
+// module in backend/. Without it, gopls loads 0 packages from the root and marks
+// every Go file as being outside the workspace.
+go 1.26.0
+
+use ./backend

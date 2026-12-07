@@ -1,0 +1,196 @@
+@import "tailwindcss";
+/* Inter, self-hosted from the @fontsource-variable/inter package (SIL Open Font
+   License 1.1), so the font loads from this site's own origin. A Google Fonts link
+   would be a third-party request and would break the memo's CSP (default-src 'self').
+   It is a variable font: one file per script covers every weight, and the browser
+   downloads only the scripts a page actually uses (unicode-range). */
+@import "@fontsource-variable/inter";
+
+/* Typeface.
+
+   Inter: a neutral, highly legible sans-serif designed for screens and widely used
+   in company interfaces, the same family StackUP (the XOO product) uses for its
+   chrome. Not decorative, and clear at small sizes in tables and forms. The stack
+   falls back to the platform's own UI font while Inter loads or if it cannot. */
+@theme static {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* How the text is drawn, for the whole app.
+   - font-synthesis none: if a style the font does not have is asked for (Inter is
+     loaded upright only), show the real font, not a browser-faked slant or weight.
+   - text-rendering optimizeLegibility: kerning and ligatures on at every size.
+   - antialiased: grayscale smoothing on macOS, which keeps light-on-dark text (the
+     charcoal side panel) from looking heavier than dark-on-light text. */
+@layer base {
+  html {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Colours.
+
+   Source: the XOO product StackUP (Go_Language_Course: static/theme.css and the
+   mark in static/index.html), whose palette is "charcoal, two greys and one
+   red". No separate XOO brand guide was found. If one exists, change group 1
+   below and nothing else: the brand scale and the soft tints are derived from it.
+
+   `@theme static` writes every variable to the CSS even when no Tailwind class
+   uses it, so plain CSS can use var(--color-xoo-red) as well as bg-brand-600.
+
+   Contrast is WCAG 2.x, measured with the formula, not estimated. 4.5 is the
+   minimum for small text, 3 for large text and borders. */
+@theme static {
+  /* 1. XOO core ------------------------------------------------------------ */
+
+  /* The brand red. 3.99:1 on white, so use it for fills, borders and large type
+     only. White text on it is also 3.99:1: fine for a big bold label, not for a
+     button's normal-size text. */
+  --color-xoo-red: #e24a32;
+  /* The same red darkened for text and for buttons with white text.
+     5.56:1 with white text on it, 5.06:1 as text on #f4f4f5. */
+  --color-xoo-red-strong: #be381f;
+  /* Red text on dark surfaces. 6.23:1 on #1b1d20, 4.89:1 on #2d3034. */
+  --color-xoo-red-on-dark: #f4795f;
+  /* The mark's charcoal: body text on light surfaces (10.56:1 on white). */
+  --color-xoo-charcoal: #3d3f42;
+
+  /* 2. Greys, lightest to darkest. 300 and 400 are the mark's two greys. ---- */
+  --color-xoo-grey-50: #f4f4f5; /* page background */
+  --color-xoo-grey-100: #e9e9eb; /* hover, active row */
+  --color-xoo-grey-200: #e0e1e2; /* hairlines */
+  --color-xoo-grey-300: #c9cacc; /* borders (the mark's light bar) */
+  --color-xoo-grey-400: #9b9da1; /* disabled; muted text on dark (6.22:1 on #1b1d20) */
+  --color-xoo-grey-500: #6b6e73; /* muted text on light (5.12:1 on white, 4.66:1 on grey-50) */
+  --color-xoo-grey-600: #3d3f42; /* = charcoal */
+  --color-xoo-grey-700: #2d3034; /* dark raised surface */
+  --color-xoo-grey-800: #232629; /* dark surface */
+  --color-xoo-grey-900: #1b1d20; /* dark background */
+
+  /* 3. Brand scale: what Tailwind classes use (bg-brand-600, ring-brand-100...).
+        Built from the red above: the tints mix it into white, the darks mix
+        the strong red into black. -------------------------------------------- */
+  --color-brand-50: color-mix(in srgb, #e24a32 8%, white); /* #fdf1ef  active nav row, notices */
+  --color-brand-100: color-mix(in srgb, #e24a32 16%, white); /* #fae2de  badges, avatar background */
+  --color-brand-200: color-mix(in srgb, #e24a32 30%, white); /* #f6c9c2  borders on a tint */
+  --color-brand-400: color-mix(in srgb, #e24a32 60%, white); /* #ee9284  focus ring, large accents */
+  --color-brand-500: #e24a32; /* the brand red, for fills */
+  --color-brand-600: #be381f; /* primary button with white text, links */
+  --color-brand-700: color-mix(in srgb, #be381f 80%, black); /* #982d19  hover and pressed, top bar */
+  --color-brand-900: color-mix(in srgb, #be381f 50%, black); /* #5f1c10  text on a brand tint */
+
+  /* 4. Status. Mine, not StackUP's, except where noted. -------------------------
+        Text colours for light surfaces. Each is at least 4.5:1 on white and on
+        its own -soft background below. */
+  --color-success: #157a3f; /* 5.40:1 on white. StackUP's #1c8a4b is 4.39:1, just under AA, so this is a little darker */
+  --color-warning: #8a5a00; /* 5.93:1. StackUP's amber */
+  --color-danger: #c13a24; /* 5.39:1. StackUP's red; close to brand-600, so pair it with an icon and words */
+  --color-info: #2e6da4; /* 5.47:1. StackUP's info blue */
+
+  /* Soft backgrounds: 10% of the colour in white. The matching text colour stays
+     at least 4.64:1 on them (success 4.72, warning 5.16, danger 4.64, info 4.76). */
+  --color-success-soft: color-mix(in srgb, #157a3f 10%, white);
+  --color-warning-soft: color-mix(in srgb, #8a5a00 10%, white);
+  --color-danger-soft: color-mix(in srgb, #c13a24 10%, white);
+  --color-info-soft: color-mix(in srgb, #2e6da4 10%, white);
+
+  /* The same four as text on dark surfaces (all 5.2:1 or better on #1b1d20).
+     StackUP's dark-theme values. */
+  --color-success-on-dark: #5fbf7f;
+  --color-warning-on-dark: #e0a53c;
+  --color-danger-on-dark: #ee6247;
+  --color-info-on-dark: #609bdb;
+}
+
+/* Motion.
+
+   One easing for everything that moves. It starts quickly and settles gently, so a
+   button answers the pointer at once and then eases to rest, which is what makes it
+   feel fluid instead of mechanical. Durations are short (under a quarter of a second)
+   so the interface never makes anyone wait for an animation.
+
+   Nothing here is needed to use the app: the same states show with no motion. People
+   who ask their system for less motion get none (see the media query below). */
+@theme static {
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-modal-in: modal-in 240ms var(--ease-fluid) both;
+  --animate-modal-out: modal-out 160ms ease-in both;
+  --animate-backdrop-in: backdrop-in 200ms ease-out both;
+  --animate-backdrop-out: backdrop-out 160ms ease-in both;
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes modal-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes backdrop-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/* `fluid` is for anything shaped like a button. Colour, shadow and position ease
+   together; on hover it rises a pixel, and while pressed it squeezes slightly and
+   springs back on release. A disabled button stays still. */
+@utility fluid {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-fluid);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:not(:disabled, [aria-disabled="true"])):hover {
+      transform: translateY(-1px);
+    }
+    &:where(:not(:disabled, [aria-disabled="true"])):active {
+      transform: translateY(0) scale(0.96);
+      transition-duration: 90ms;
+    }
+  }
+}
+
+/* Reduced motion: transitions and animations finish at once. Positions and colours
+   still change; they just do not travel. */
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
